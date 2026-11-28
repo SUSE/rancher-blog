@@ -13,6 +13,15 @@
 <meta property="og:description" content="{{ $desc }}">
 <meta property="og:url" content="{{ .Permalink }}">
 <meta property="og:type" content="{{ cond .IsPage "article" "website" }}">
+<meta property="og:site_name" content="{{ site.Title }}">
+{{- /* jpg, not webp: LinkedIn previews do not render webp. Absolute URL: relativeURLs does not rewrite meta content */}}
+{{- with partial "thumb.html" (dict "page" . "w" 1200 "h" 630 "fmt" "jpg") }}
+<meta property="og:image" content="{{ .Permalink }}">
+<meta property="og:image:width" content="{{ .Width }}">
+<meta property="og:image:height" content="{{ .Height }}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="{{ .Permalink }}">
+{{- end }}
 {{- with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
 <link rel="icon" href="/blog/assets/img/favicon.png">
 <link rel="preload" href="/blog/assets/fonts/poppins-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
