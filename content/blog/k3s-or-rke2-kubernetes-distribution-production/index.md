@@ -1,7 +1,7 @@
 ---
 title: "K3s or RKE2? Choosing a Kubernetes distribution for production"
 image: "images/featured.png"
-date: 2026-12-03T09:00:00
+date: 2026-12-02T09:00:00
 slug: "k3s-or-rke2-kubernetes-distribution-production"
 authors: ["Victor Estival"]
 products: ["K3s", "RKE2"]
