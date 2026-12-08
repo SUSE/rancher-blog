@@ -1,7 +1,7 @@
 ---
 title: "RKE1 is end of life. Here is a practical plan to move to RKE2"
 image: "images/featured.png"
-date: 2026-12-08T09:00:00
+date: 2026-12-08T07:00:00
 slug: "rke1-end-of-life-move-to-rke2"
 authors: ["Victor Estival"]
 products: ["RKE2", "Rancher"]
