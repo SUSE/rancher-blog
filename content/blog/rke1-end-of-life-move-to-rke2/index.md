@@ -1,5 +1,5 @@
 ---
-title: "RKE1 is end of life. Here is a practical plan to move to RKE2"
+title: "Still on RKE1? Your Rancher is out of support too. A practical plan to move to RKE2"
 image: "images/featured.png"
 date: 2026-12-08T07:00:00
 slug: "rke1-end-of-life-move-to-rke2"
