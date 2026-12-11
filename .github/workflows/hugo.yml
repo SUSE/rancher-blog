@@ -6,6 +6,10 @@ name: Deploy blog to GitHub Pages
 on:
   push:
     branches: [main]
+  # Daily rebuild publishes posts merged with a future date once that date is reached.
+  # 13:00 UTC is 14:00 in Madrid in winter, 15:00 in summer.
+  schedule:
+    - cron: "0 13 * * *"
   workflow_dispatch:
 
 permissions:
