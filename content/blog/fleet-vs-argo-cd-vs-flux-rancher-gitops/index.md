@@ -1,7 +1,7 @@
 ---
 title: "Fleet vs Argo CD vs Flux: when Rancher's built-in GitOps is enough"
 image: "images/featured.png"
-date: 2026-12-17T09:00:00
+date: 2027-01-07T09:00:00
 slug: "fleet-vs-argo-cd-vs-flux-rancher-gitops"
 authors: ["Victor Estival"]
 products: ["Fleet"]
