@@ -1,13 +1,13 @@
 ---
 title: "ingress-nginx is retired: what changes for RKE2 and K3s, and how to move to Traefik"
 image: "images/featured.png"
-date: 2026-12-16T09:00:00
+date: 2026-12-17T09:00:00
 slug: "ingress-nginx-retired-rke2-k3s-traefik"
 authors: ["Victor Estival"]
 products: ["RKE2", "K3s", "Rancher Manager"]
 tags: ["networking", "migration", "upgrades"]
 description: "Upstream ingress-nginx gets no more fixes. How to check your RKE2 and K3s clusters, and a path to Traefik tested on a Rancher-managed cluster, with real output."
-draft: true
+draft: false
 ---
 
 If your [RKE2](https://docs.rke2.io/) cluster runs [ingress-nginx](https://github.com/kubernetes/ingress-nginx), the upgrade to v1.36 leaves it in place. Upstream, that controller has had no fixes and no security patches since March 2026. RKE2 has kept rebuilding the image it packages since then (the v1.36.1+rke2r2 release notes list a bump for CVE-2026-9256), so nothing breaks on v1.36, and the migration is easy to postpone.
