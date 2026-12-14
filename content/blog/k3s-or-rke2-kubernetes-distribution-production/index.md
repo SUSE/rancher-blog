@@ -26,7 +26,7 @@ I spend most of my week with platform teams running Kubernetes, and in those con
 | Bundled CNI | Flannel | Canal, Cilium, Calico, Flannel, plus Multus |
 | Default ingress | Traefik | Traefik (ingress-nginx on older releases) |
 | CIS hardening | Hardening guide, controls you switch on flag by flag | Built-in profile, one line: `profile: "cis"` |
-| FIPS and STIG | No FIPS claim in the docs | FIPS 140-2 crypto module, DISA-validated STIG |
+| FIPS and STIG | No FIPS claim in the docs | FIPS 140-3 crypto module, DISA-validated STIG |
 | Windows worker nodes | No, Linux only | Yes, Windows Server |
 | Minimum server node | 2 CPU, 2 GB RAM | 2 CPU, 4 GB RAM (8 GB recommended) |
 | Minimum agent node | 1 CPU, 512 MB RAM | Same as server |
@@ -43,7 +43,7 @@ If you only read one part of this post, read this one.
 ![Decision tree: start with the audit question, then Windows, then node size, then the host OS question. Each Yes points to RKE2, K3s or Talos Linux. The final No says either works.](images/pick-your-distro.png)
 *Figure 1. Read it top to bottom. The first Yes wins.*
 
-- An auditor asks for FIPS 140-2, a STIG or a CIS-hardened cluster: RKE2 with the CIS profile, and check the CNI.
+- An auditor asks for FIPS 140-3, a STIG or a CIS-hardened cluster: RKE2 with the CIS profile, and check the CNI.
 - You need Windows worker nodes: RKE2.
 - Nodes under 4 GB of RAM, or one server per site: K3s.
 - The host OS is the thing you want to stop managing: run Talos Linux in a lab before you decide.
@@ -104,7 +104,7 @@ RKE2 focuses on security and compliance for the U.S. Federal Government sector, 
 
 I did not switch the CIS profile on in this lab, so everything in the paragraph above comes from the RKE2 docs. One lab finding matters if you plan to: a node that Rancher provisions has no `/etc/rancher/rke2/config.yaml`. Rancher writes its own file under `/etc/rancher/rke2/config.yaml.d/` and rewrites it, so on a Rancher-managed cluster you change RKE2 options in the cluster configuration in Rancher. Editing files on the node is the wrong place.
 
-FIPS is the other half. The RKE2 docs say most of its components, including the API server, kubelet, etcd, containerd and runc, are built with a Go toolchain that swaps the standard crypto libraries for the FIPS 140-2 validated BoringCrypto module. You can see it on the node:
+FIPS is the other half. The RKE2 docs say most of its components, including the API server, kubelet, etcd, containerd and runc, are built with a Go toolchain that swaps the standard crypto libraries for the BoringCrypto module, validated for FIPS 140-3 (CMVP certificate 4968). You can see it on the node:
 
 ```
 $ rke2 --version
@@ -170,7 +170,7 @@ Talos Linux, from Sidero Labs, replaces the host. Its docs describe an immutable
 - K3s requirements and datastore: docs.k3s.io/installation/requirements, docs.k3s.io/datastore.
 - K3s hardening: docs.k3s.io/security/hardening-guide.
 - RKE2 requirements and Windows support: docs.rke2.io/install/requirements.
-- RKE2 CIS profile: docs.rke2.io/security/hardening_guide. FIPS: docs.rke2.io/security/fips_support.
+- RKE2 CIS profile: docs.rke2.io/security/hardening_guide. FIPS 140-3: documentation.suse.com/cloudnative/rke2/latest/en/security/fips3_support.html.
 - RKE2 networking and ingress change: docs.rke2.io/networking/basic_network_options, docs.rke2.io/networking/networking_services.
 - RKE2 DISA STIG: validated by DISA in November 2022, published by Rancher Government Solutions.
 - Talos Linux: siderolabs.com/talos-linux, docs.siderolabs.com (system requirements and support matrix).
