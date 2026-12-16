@@ -1,12 +1,12 @@
 ---
 title: "Simplifying vSphere to SUSE Virtualization migrations"
-date: 2026-12-16T15:33:00
+date: 2026-12-16T8:33:00
 slug: "simplifying-vsphere-to-suse-virtualization-migrations"
 authors: ["Your Name"]
 products: ["SUSE Virtualization", "Rancher"]
 tags: ["migration", "vsphere", "ux", "forklift"]
 description: "How the redesigned migration wizard streamlines moving virtual machines from vSphere with unified configuration, smart defaults, and real-time visibility."
-image: "images/hero.png"
+image: "images/featured.png"
 draft: false
 ---
 
