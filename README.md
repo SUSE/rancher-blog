@@ -37,6 +37,8 @@ draft: false
 ---
 ```
 
+Before you pick a date or open a pull request, read [CONTRIBUTING.md](CONTRIBUTING.md): it explains how dates, scheduling and authors work.
+
 Open a pull request against `main`. Merging publishes the post.
 
 ## Publishing

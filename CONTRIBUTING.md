@@ -39,6 +39,13 @@ Commercial content (Rancher Prime, SUSE Rancher for AWS, pricing, support, custo
 
    Use the project names already in use on the blog for `products`: Rancher Manager, K3s, RKE2, Longhorn, Fleet, Harvester, NeuVector, Rancher Desktop, Kubewarden, Elemental, K3k.
 
+   - `date` is Madrid time (the build runs with TZ=Europe/Madrid). Write it as YYYY-MM-DDTHH:MM:SS with a two-digit hour: 2026-12-18T09:00:00, not 2026-12-18T9:00:00.
+   - A date in the future publishes at the first daily rebuild after it, 14:00 Madrid time in winter and 15:00 in summer. Today's date or a past one publishes as soon as the pull request is merged.
+   - Pick a day with no other post: check the open pull requests and content/blog for that date.
+   - `draft: true` never publishes. Use it to hold a post back.
+   - `authors` takes your real name, the same one as your author page. Never leave "Your Name".
+   - Already published somewhere else, such as the SUSE blog? Say so in the first paragraph and link the original.
+
 4. Preview it locally with `hugo server` and open http://localhost:1313/blog/.
 5. Open a pull request against `main`. The template lists what reviewers will check.
 
