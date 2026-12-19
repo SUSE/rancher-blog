@@ -77,7 +77,7 @@ These work next to Rancher on the same clusters. Rancher does not install or man
 
 ## What people asked at the booth
 
-K3s or RKE2? This one came up more than once. The short version: RKE2 when you need CIS or FIPS out of the box, or Windows workers. K3s when nodes are small or the datastore should stay simple. That question got its own post: [K3s or RKE2? Choosing a Kubernetes distribution for production](https://opensource.suse.com/rancher-blog/blog/k3s-or-rke2-kubernetes-distribution-production/).
+K3s or RKE2? This one came up more than once. The short version: RKE2 when you need CIS or FIPS out of the box, or Windows workers. K3s when nodes are small or the datastore should stay simple. That question got its own post: [K3s or RKE2? Choosing a Kubernetes distribution for production](../k3s-or-rke2-kubernetes-distribution-production/).
 
 Harvester or Proxmox? Both are open source (Harvester is Apache 2.0, [Proxmox VE](https://www.proxmox.com/en/products/proxmox-virtual-environment/overview) is AGPLv3). Proxmox is the simpler pick when you want VMs and LXC containers without a Kubernetes layer. Harvester fits when VMs and Kubernetes workloads should share one platform. The practical difference for a migration: Harvester's [VM import add-on](https://docs.harvesterhci.io/v1.8/advanced/addons/vmimport) brings VMs in from VMware, OpenStack and OVA packages, and Proxmox is not on that list. A proper side by side is on my list.
 
